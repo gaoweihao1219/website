@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英语 · 15选10 自测（6套）</title>
+<style>
+:root{
+  --bg:#f5f2ea; --card:#fffdf8; --ink:#22201c; --muted:#6b655b; --line:#e3dccd;
+  --primary:#2f6f5e; --primary-soft:#e6f1ed; --ok:#1e8e5a; --ok-soft:#e3f5ec;
+  --bad:#c8453c; --bad-soft:#fbe9e7; --warn:#b45309; --warn-soft:#fdf1df;
+  --shadow:0 1px 2px rgba(40,30,10,.05),0 6px 18px rgba(40,30,10,.06);
+  --serif:Georgia,"Times New Roman","Songti SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;
+  background-image:radial-gradient(rgba(120,100,60,.05) 1px,transparent 1px);background-size:22px 22px;}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+
+/* ---------- header ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(245,242,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:700;font-family:var(--serif);font-size:17px;letter-spacing:-1px}
+.brand h1{font-size:16px;margin:0;font-weight:700;letter-spacing:.5px}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:400;letter-spacing:1px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 14px;font-size:13px;transition:.15s;position:relative}
+.tab:hover{border-color:var(--primary);color:var(--primary)}
+.tab.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.tab .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-left:6px;vertical-align:1px;opacity:0;transition:.2s}
+.tab.done .dot{opacity:1}
+.tab.on .dot{background:#a7f3c9}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1180px;margin:26px auto 80px;padding:0 20px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;align-items:start}
+@media(max-width:960px){.wrap{grid-template-columns:1fr}}
+
+/* ---------- toolbar ---------- */
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow);margin-bottom:16px;position:sticky;top:64px;z-index:30}
+.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 13px;font-size:13px;color:var(--ink);transition:.15s;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{border-color:var(--primary);color:var(--primary)}
+.btn.on{background:var(--primary-soft);border-color:var(--primary);color:var(--primary);font-weight:600}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.primary:hover{filter:brightness(1.08);color:#fff}
+.btn.ghost{background:transparent}
+.spacer{flex:1}
+.score-pill{font-size:13px;color:var(--muted);padding:4px 10px;border-radius:99px;background:var(--bg);border:1px dashed var(--line);white-space:nowrap}
+.score-pill b{color:var(--primary);font-size:15px}
+
+/* ---------- intro ---------- */
+.intro{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;box-shadow:var(--shadow);margin-bottom:16px;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.intro .kicker{font-size:12px;letter-spacing:2px;color:var(--warn);text-transform:uppercase;font-weight:600}
+.intro h2{margin:2px 0 4px;font-size:22px;font-family:var(--serif);letter-spacing:.2px}
+.intro .zh-title{color:var(--muted);font-size:14px}
+.intro .hint{margin-top:8px;font-size:13px;color:var(--muted);line-height:1.75}
+.intro .hint kbd{font-family:var(--sans);font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:#fff;color:var(--ink)}
+
+/* ---------- passage ---------- */
+.paper{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:8px 26px 18px;position:relative}
+.paper::before{content:"";position:absolute;left:0;top:24px;bottom:24px;width:3px;border-radius:3px;background:linear-gradient(var(--primary),transparent 70%);opacity:.35}
+.para{margin:18px 0}
+.sent{padding:8px 10px 8px 12px;border-radius:10px;transition:background .2s;position:relative;cursor:default}
+.sent:hover{background:rgba(47,111,94,.035)}
+.sent .en{font-family:var(--serif);font-size:17.5px;line-height:2.15;margin:0;color:#1c1a16;letter-spacing:.1px}
+.sent .zh{display:none;margin:6px 0 0;padding:8px 12px;font-size:14px;color:#3c544c;background:var(--primary-soft);border-left:3px solid var(--primary);border-radius:0 8px 8px 0;line-height:1.8}
+.sent.show .zh{display:block;animation:fade .25s ease}
+@keyframes fade{from{transform:translateY(-3px)}to{transform:none}}
+
+/* ---------- blanks ---------- */
+.blank{display:inline-flex;align-items:baseline;gap:3px;margin:0 2px;vertical-align:baseline;white-space:nowrap}
+.blank .bno{font-family:var(--sans);font-size:11.5px;color:var(--muted);font-weight:600;transform:translateY(-1px)}
+.blank input{width:118px;border:none;border-bottom:1.5px solid #b9b1a1;background:rgba(180,83,9,.05);padding:1px 6px 2px;font-family:var(--serif);font-size:16.5px;color:var(--primary);text-align:center;outline:none;border-radius:5px 5px 0 0;transition:.15s;font-style:italic}
+.blank input:focus{background:var(--primary-soft);border-bottom-color:var(--primary);font-style:normal}
+.blank input:disabled{color:inherit;-webkit-text-fill-color:currentColor;opacity:1}
+.blank.ok input{border-bottom-color:var(--ok);background:var(--ok-soft);color:var(--ok);font-weight:700;font-style:normal}
+.blank.bad input{border-bottom-color:var(--bad);background:var(--bad-soft);color:var(--bad);font-weight:600;font-style:normal;text-decoration:line-through;text-decoration-thickness:1px}
+.blank .chk{border:1px solid var(--line);background:#fff;border-radius:6px;width:22px;height:22px;display:none;place-items:center;padding:0;font-size:12px;color:var(--primary);line-height:1;transform:translateY(-2px)}
+.blank:hover .chk,.blank input:focus + .chk,.blank.answered .chk{display:inline-grid}
+.blank .chk:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.blank.answered .chk{display:none}
+
+/* ---------- feedback ---------- */
+.fb{margin:10px 0 4px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:12px 14px;font-family:var(--sans);font-size:13.5px;animation:fade .25s ease}
+.fb.head-ok{border-color:#b9e2cc;background:linear-gradient(180deg,#f3fbf7,#fff)}
+.fb.head-bad{border-color:#f0c4bf;background:linear-gradient(180deg,#fdf5f4,#fff)}
+.fb .row{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;line-height:1.75}
+.fb .tag{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;letter-spacing:.5px;white-space:nowrap}
+.fb .tag.ok{background:var(--ok-soft);color:var(--ok)}
+.fb .tag.bad{background:var(--bad-soft);color:var(--bad)}
+.fb .tag.see{background:var(--warn-soft);color:var(--warn)}
+.fb .ans{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--primary)}
+.fb .you{font-family:var(--serif);font-style:italic;text-decoration:line-through;color:var(--bad)}
+.fb .gloss{color:var(--muted)}
+.fb .ex{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:#3a362f;line-height:1.85}
+.fb .ex b{color:var(--primary)}
+.fb .ex .lbl{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--primary);border-radius:4px;padding:0 6px;margin-right:6px;letter-spacing:1px;transform:translateY(-1px)}
+.fb .zh-sent{margin-top:8px;font-size:13px;color:#3c544c;background:var(--primary-soft);border-radius:8px;padding:6px 10px;line-height:1.75}
+
+/* ---------- aside ---------- */
+.aside{position:sticky;top:122px;display:flex;flex-direction:column;gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.panel-h{display:flex;align-items:center;gap:6px 7px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fffdf8,#faf6ec)}
+.panel-h h3{margin:0;font-size:14px;letter-spacing:.5px}
+.panel-h .count{font-size:11.5px;color:var(--muted);margin-left:auto}
+.panel-h .mini{border:none;background:var(--bg);border-radius:7px;font-size:11.5px;padding:4px 9px;color:var(--muted)}
+.panel-h .mini:hover{color:var(--primary);background:var(--primary-soft)}
+.wlist{max-height:calc(100vh - 240px);overflow:auto;padding:8px 10px 12px}
+.wlist::-webkit-scrollbar{width:6px}
+.wlist::-webkit-scrollbar-thumb{background:#d9d1c0;border-radius:3px}
+.wcard{border-radius:10px;padding:8px 10px;margin:4px 0;cursor:pointer;transition:.15s;border:1px solid transparent;position:relative}
+.wcard:hover{background:#fff;border-color:var(--line);box-shadow:0 2px 8px rgba(40,30,10,.05)}
+.wcard.flash{background:var(--warn-soft);border-color:#f0cf9a}
+.wcard .top{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.wcard .w{font-family:var(--serif);font-weight:700;font-size:16px;color:#1d1b17}
+.wcard .pos{font-size:11px;color:var(--warn);font-weight:600;letter-spacing:.3px}
+.wcard .role{margin-left:auto;font-size:11.5px;font-weight:700;border-radius:7px;padding:2px 9px;white-space:nowrap;letter-spacing:.2px;display:inline-flex;align-items:center;gap:3px;border:1px solid transparent;transition:.15s}
+.wcard .role.ans{background:var(--primary);color:#fff;box-shadow:0 2px 6px rgba(47,111,94,.28)}
+.wcard .role.ans::before{content:"填入";font-weight:500;opacity:.82;font-size:10.5px}
+.wcard:hover .role.ans{filter:brightness(1.08);transform:translateY(-1px)}
+.wcard .role.got{background:#1e8e5a}
+.wcard .role.got::after{content:"✓";font-weight:700}
+.wcard .role.missed{background:var(--bad)}
+.wcard .role.missed::after{content:"✗";font-weight:700}
+.wcard .role.dis{background:var(--bg);color:#8f8779;border-color:var(--line);font-weight:600;font-size:11px}
+.wcard .zh{font-size:13px;color:#2d2a24;margin-top:2px}
+.wcard .ctx{margin-top:4px;padding-left:8px;border-left:2px solid var(--line);color:#6f685c}
+.wcard .ctx::before{content:"语境 · ";font-weight:600;color:#8f8779;font-size:11.5px}
+.wcard.is-answer{border-left:3px solid var(--primary);background:linear-gradient(90deg,rgba(47,111,94,.05),transparent 70%)}
+.wcard.is-distractor{opacity:.92}
+.aside.hide-zh .wcard .zh,.aside.hide-zh .wcard .ctx{filter:blur(5px);user-select:none;transition:filter .2s}
+.aside.hide-zh .wcard:hover .zh,.aside.hide-zh .wcard:hover .ctx{filter:none}
+.aside.hide-role .wcard .role{visibility:hidden}
+.aside.hide-role .wcard.is-answer{border-left-color:var(--line);background:transparent}
+
+/* 词卡悬停 / 定位时，空格高亮 */
+.blank.preview input{border-bottom-color:var(--warn);background:var(--warn-soft)}
+.blank.preview .bno{color:var(--warn)}
+.blank.pulse input{animation:ringPulse 1.15s ease}
+.blank.pulse .bno{color:var(--warn);font-size:13px}
+@keyframes ringPulse{0%{box-shadow:0 0 0 0 rgba(180,83,9,.65)}65%{box-shadow:0 0 0 10px rgba(180,83,9,0)}100%{box-shadow:0 0 0 0 rgba(180,83,9,0)}}
+.sent.focusline{background:rgba(180,83,9,.075);box-shadow:inset 3px 0 0 var(--warn)}
+.blank .bno{transition:.2s}
+
+/* ---------- answer table ---------- */
+.subpanel{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.subpanel-h{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
+.subpanel-h h3{margin:0;font-size:15px}
+.subpanel-h .chev{margin-left:auto;transition:.2s;color:var(--muted);font-size:12px}
+.subpanel.open .chev{transform:rotate(180deg)}
+.subpanel-body{display:none;padding:6px 20px 18px}
+.subpanel.open .subpanel-body{display:block}
+table.ans{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+table.ans th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:8px 8px;border-bottom:1px solid var(--line);letter-spacing:.5px}
+table.ans td{padding:10px 8px;border-bottom:1px dashed var(--line);vertical-align:top;line-height:1.75}
+table.ans td.n{width:34px;color:var(--muted);font-weight:600}
+table.ans td.a{width:120px;font-family:var(--serif);font-weight:700;color:var(--primary);font-size:15px}
+table.ans td.a small{display:block;font-family:var(--sans);font-weight:400;color:var(--muted);font-size:11.5px;margin-top:1px}
+table.ans tr:last-child td{border-bottom:none}
+.legend{font-size:12px;color:var(--muted);padding:6px 2px 0}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#22201c;color:#fff;padding:9px 18px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- summary banner ---------- */
+.summary{margin:0 0 14px;border-radius:14px;padding:14px 18px;display:none;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
+.summary.on{display:flex;animation:fade .3s ease}
+.summary .big{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--primary);line-height:1}
+.summary .big small{font-size:13px;color:var(--muted);font-weight:400;font-family:var(--sans)}
+.summary .msg{font-size:13.5px;color:var(--muted)}
+.summary .bar{flex:1;min-width:140px;height:8px;background:var(--bg);border-radius:99px;overflow:hidden}
+.summary .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--primary),#6cc79e);border-radius:99px;transition:width .5s ease}
+
+@media(max-width:960px){
+  .aside{position:static}
+  .wlist{max-height:none;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+}
+@media(max-width:640px){
+  .wrap{padding:0 12px;margin-top:16px}
+  .paper{padding:4px 14px 12px}
+  .sent .en{font-size:16px;line-height:2.3}
+  .blank input{width:96px;font-size:15px}
+  .wlist{grid-template-columns:1fr}
+  .toolbar{top:auto;position:static}
+  .topbar-in{padding:8px 12px}
+  .intro h2{font-size:19px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="logo">15</div>
+      <div>
+        <h1>英语 · 15选10 自测</h1>
+        <small>BANKED CLOZE · 6 SETS</small>
+      </div>
+    </div>
+    <div class="tabs" id="tabs"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <div class="intro" id="intro"></div>
+
+    <div class="toolbar">
+      <button class="btn on" id="btnAllZh">🌐 全文翻译：开</button>
+      <button class="btn primary" id="btnCheckAll">✓ 检查全部答案</button>
+      <button class="btn" id="btnReset">↺ 重做本套</button>
+      <div class="spacer"></div>
+      <span class="score-pill" id="scorePill">已答 <b>0</b> / 10</span>
+    </div>
+
+    <div class="summary" id="summary">
+      <div class="big"><span id="sumScore">0</span><small> / 10</small></div>
+      <div style="min-width:110px">
+        <div class="msg" id="sumMsg"></div>
+      </div>
+      <div class="bar"><i id="sumBar" style="width:0%"></i></div>
+    </div>
+
+    <div class="paper" id="paper"></div>
+
+    <div class="subpanel" id="subpanel">
+      <div class="subpanel-h" id="subpanelH">
+        <h3>📋 本套答案与解析速查</h3>
+        <span class="chev">▼ 展开 / 收起</span>
+      </div>
+      <div class="subpanel-body" id="subpanelBody"></div>
+    </div>
+  </section>
+
+  <aside class="aside" id="aside">
+    <div class="panel">
+      <div class="panel-h">
+        <h3>📖 词汇注释</h3>
+        <span class="count">15 词</span>
+        <button class="mini" id="btnHideZh" title="把中文释义模糊掉，先自测">隐藏释义</button>
+        <button class="mini" id="btnHideRole" title="隐藏每个词对应第几空">隐藏归属</button>
+      </div>
+      <div class="wlist" id="wlist"></div>
+    </div>
+  </aside>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   数据区：6 套题（来源：截图原文、选项、标准答案）
+   sentences 中 {{n}} 表示第 n 空
+   ============================================================ */
+const DATA = [
+/* ------------------------------ SET 1 ------------------------------ */
+{
+  id: 1,
+  title: "The Internet and English Learning",
+  titleZh: "互联网与英语学习",
+  paraStarts: [0, 5, 9],
+  options: ["abundant","superficial","tedious","absorbed","functions","distress","presently","efficiently","adjusted","beneficial","curious","obliged","destinations","evidently","bulk"],
+  notes: {
+    abundant:{pos:"adj.",zh:"大量的，丰富的",ctx:"第4空：abundant materials on the Internet，指网上“丰富的”学习材料。"},
+    superficial:{pos:"adj.",zh:"表面的；肤浅的",ctx:"干扰项。与“真正掌握词汇、深入理解”相反，语境不合。"},
+    tedious:{pos:"adj.",zh:"冗长乏味的，令人厌烦的",ctx:"第2空：tedious and uninteresting textbooks and readers，与 uninteresting 同义复现，指“枯燥的”教材和读本。"},
+    absorbed:{pos:"adj.",zh:"全神贯注的，被吸引住的（be absorbed in）",ctx:"干扰项。be absorbed to 搭配不成立，语义也不符。"},
+    functions:{pos:"n.",zh:"功能，作用（复数）",ctx:"第8空：grammatical functions“语法功能”，指词性、句法作用等。"},
+    distress:{pos:"n.",zh:"苦恼，痛苦，忧虑",ctx:"第10空：reduces your distress，指记不住新词带来的“苦恼”。"},
+    presently:{pos:"adv.",zh:"目前，现在；不久",ctx:"干扰项。此处虽是副词位置，但语义不合（“互联网目前使学词汇更容易”不是文章要强调的转折）。"},
+    efficiently:{pos:"adv.",zh:"高效地，有效率地",ctx:"第9空：efficiently accumulate vocabulary“高效地积累词汇”。"},
+    adjusted:{pos:"v./adj.",zh:"调整，调节（be adjusted to）",ctx:"第5空：These materials can be adjusted to your level，材料可按你的水平“调整”。"},
+    beneficial:{pos:"adj.",zh:"有益的，有好处的",ctx:"第3空：This is especially beneficial for those…，指“对……尤其有好处”。"},
+    curious:{pos:"adj.",zh:"好奇的",ctx:"干扰项。主语 This 指“网上真实语料触手可及”这件事，不能用 curious。"},
+    obliged:{pos:"adj.",zh:"不得不的，有义务的（be obliged to do sth）",ctx:"第1空：learners used to be obliged to spend time in libraries，过去学习者“不得不”泡图书馆。"},
+    destinations:{pos:"n.",zh:"目的地（复数）",ctx:"干扰项。与上下文“找书、查资料”无关。"},
+    evidently:{pos:"adv.",zh:"显然，明显地",ctx:"第7空：the Internet evidently makes it easier to learn vocabulary，副词修饰全句谓语，表“显然”。"},
+    bulk:{pos:"n.",zh:"大部分，大量（the bulk of）",ctx:"第6空：the bulk of unfamiliar words“大量不熟悉的单词”。"}
+  },
+  sentences: [
+    {en:"The Internet has made English learning much easier.", zh:"互联网让英语学习变得容易多了。"},
+    {en:"English learners used to be {{1}} to spend their time in libraries looking for the books that would help them in their language studies.", zh:"过去，英语学习者不得不把时间花在图书馆里，寻找有助于语言学习的书籍。"},
+    {en:"It was very inconvenient because a lot of materials could only be found in {{2}} and uninteresting textbooks and readers.", zh:"这很不方便，因为许多材料只能在枯燥乏味的教科书和读本里找到。"},
+    {en:"But today authentic content on a variety of subjects is only a click away.", zh:"但如今，各种主题的真实内容只需点击一下就能获得。"},
+    {en:"This is especially {{3}} for those who wants to learn English earnestly.", zh:"这对那些真心想学好英语的人尤其有益。"},
+    {en:"In order to achieve fluency in English, you need to be comfortable using at least 10,000 words.", zh:"要想英语流利，你需要能够自如地运用至少一万个单词。"},
+    {en:"The {{4}} materials on the Internet make it possible for you to choose appropriate content to read and listen to.", zh:"互联网上丰富的材料让你可以选择合适的内容来阅读和收听。"},
+    {en:"These materials can be {{5}} to your level if you input some key words in the search engine.", zh:"只要在搜索引擎里输入一些关键词，这些材料就能调整到适合你的水平。"},
+    {en:"But how can you remember the {{6}} of unfamiliar words?", zh:"但你怎么才能记住大量不熟悉的单词呢？"},
+    {en:"In this case, the Internet {{7}} makes it easier to learn vocabulary.", zh:"在这种情况下，互联网显然让学词汇变得更容易了。"},
+    {en:"You can use online dictionaries to instantly find out their grammatical {{8}} and the specific meaning of these words.", zh:"你可以用在线词典立刻查清这些词的语法功能及其具体含义。"},
+    {en:"The Internet helps you to {{9}} accumulate vocabulary based on lively and interesting language content, which greatly reduces your {{10}} caused by inability to remember the new words.", zh:"互联网帮助你以生动有趣的语言内容为基础高效地积累词汇，这大大减少了因记不住新词而产生的苦恼。"},
+    {en:"The efficiency of this vocabulary learning is one of the reasons why the Internet has become an ideal place to learn English.", zh:"这种词汇学习的高效性，正是互联网成为理想英语学习场所的原因之一。"}
+  ],
+  blanks: [
+    {no:1, ans:"obliged", pos:"adj.", gloss:"不得不的；有义务的", explain:"固定搭配 be obliged to do sth“不得不做某事”。句意：过去英语学习者不得不花时间泡在图书馆里找书。used to be obliged to… 表示过去习惯性的“不得不”。"},
+    {no:2, ans:"tedious", pos:"adj.", gloss:"冗长乏味的", explain:"空后 and uninteresting 并列修饰 textbooks and readers，需要与 uninteresting 同义的贬义形容词，tedious“枯燥乏味的”最贴合。"},
+    {no:3, ans:"beneficial", pos:"adj.", gloss:"有益的", explain:"be beneficial for/to sb“对某人有好处”。主语 This 指前句“网上真实语料触手可及”，故填形容词 beneficial。"},
+    {no:4, ans:"abundant", pos:"adj.", gloss:"大量的，丰富的", explain:"修饰 materials，且与后文“可以选择合适的内容”呼应，需形容词“大量的、丰富的”。abundant 可修饰可数或不可数名词。"},
+    {no:5, ans:"adjusted", pos:"adj./v.", gloss:"调整，调节", explain:"be adjusted to“被调整到……”。句意：输入关键词后，这些材料就能调整到适合你的水平。adjust sth to sth 为固定搭配。"},
+    {no:6, ans:"bulk", pos:"n.", gloss:"大部分，大量", explain:"the bulk of“大部分，大量”，后接 unfamiliar words；how can you remember the bulk of…“如何记住大量……”。"},
+    {no:7, ans:"evidently", pos:"adv.", gloss:"显然，明显地", explain:"句子主干 the Internet makes it easier… 已完整，空处需副词修饰整个谓语，表示“显然、明显地”。"},
+    {no:8, ans:"functions", pos:"n.", gloss:"功能，作用", explain:"grammatical functions“语法功能”；their 指 unfamiliar words，指词的语法作用，需名词复数。"},
+    {no:9, ans:"efficiently", pos:"adv.", gloss:"高效地", explain:"修饰动词 accumulate，需副词“高效地”；与后文 The efficiency of this vocabulary learning 形成呼应。"},
+    {no:10, ans:"distress", pos:"n.", gloss:"苦恼，痛苦", explain:"your 后需名词；caused by inability to remember the new words 说明这是一种负面情绪，distress“苦恼、痛苦”最合适。"}
+  ]
+},
+/* ------------------------------ SET 2 ------------------------------ */
+{
+  id: 2,
+  title: "Why the Humanities Matter",
+  titleZh: "人文学科的价值",
+  paraStarts: [0, 2, 5],
+  options: ["speculate","prospect","insight","boost","contest","affected","appreciation","education","spectacular","mystery","recovery","promote","invest","effected","aspiration"],
+  notes: {
+    speculate:{pos:"v.",zh:"推测，思索（speculate about/on）",ctx:"第10空：help you speculate about the meaning of democracy，帮你“思索/推测”民主的含义。"},
+    prospect:{pos:"n.",zh:"前景，展望，前途",ctx:"第5空：imagine the prospect of our future“想象我们未来的前景”。"},
+    insight:{pos:"n.",zh:"洞察力；深刻见解（gain insight into）",ctx:"第1空：gain new insight into everything“对一切获得新的见解”。"},
+    boost:{pos:"v.",zh:"促进，增强，提高",ctx:"第3空：boost our knowledge about our world“增进我们对世界的认识”。"},
+    contest:{pos:"n./v.",zh:"竞赛；争辩",ctx:"干扰项。与“研究人类经验、增进知识”的语境无关。"},
+    affected:{pos:"v.",zh:"影响（affect 的过去式/过去分词）",ctx:"第9空：how an artist's life affected his creative decisions“艺术家的生活如何影响他的创作决定”。"},
+    appreciation:{pos:"n.",zh:"欣赏，鉴赏；感激",ctx:"第8空：gain much appreciation of different cultures“大大增进对不同文化的欣赏”。"},
+    education:{pos:"n.",zh:"教育",ctx:"第2空：liberal arts education“博雅教育 / 通识教育”。"},
+    spectacular:{pos:"adj.",zh:"壮观的，引人入胜的",ctx:"干扰项。第2空需名词，且语义不搭。"},
+    mystery:{pos:"n.",zh:"奥秘，神秘，谜",ctx:"第4空：the mystery of how history is made“历史如何形成的奥秘”。"},
+    recovery:{pos:"n.",zh:"恢复，复苏",ctx:"干扰项。与“了解不同文化、艺术、历史”无关。"},
+    promote:{pos:"v.",zh:"促进，推动；提升",ctx:"第6空：continues to promote the ideal foundation…“继续推动……成为理想基础”。"},
+    invest:{pos:"v.",zh:"投资；赋予（invest sb with sth）",ctx:"第7空：invest you with great insights“赋予你深刻的见解”。"},
+    effected:{pos:"v.",zh:"使发生，实现（effect 作动词）",ctx:"干扰项。与 affected 形近，注意区分：affect 影响；effect 作动词意为“实现”。"},
+    aspiration:{pos:"n.",zh:"志向，抱负，渴望",ctx:"干扰项。与“读书、听课带来的收获”语境不搭。"}
+  },
+  sentences: [
+    {en:"Through exploration of the humanities, we learn how to think creatively and critically, to analyze, and to ask questions.", zh:"通过对人文学科的探索，我们学会如何富有创造性地和批判性地思考、如何分析以及如何提出问题。"},
+    {en:"Because these skills allow us to gain new {{1}} into everything from poetry and paintings to business models and politics, humanistic subjects have been at the heart of a liberal arts {{2}} since the ancient Greeks first used them to educate their citizens.", zh:"因为这些技能让我们能从诗歌、绘画一直到商业模式和政治等一切事物中获得新的见解，所以自古希腊人最初用它们来教育公民以来，人文学科就一直处于博雅教育的核心。"},
+    {en:"Research into the human experience helps to {{3}} our knowledge about our world.", zh:"对人类经验的研究有助于增进我们对这个世界的认识。"},
+    {en:"Through the work of humanities scholars, we learn about the values of different cultures, about what goes into making a work of art, and about the {{4}} of how history is made.", zh:"通过人文学者们的著作，我们了解不同文化的价值观，了解艺术作品的构成要素，也了解历史是如何形成的这一奥秘。"},
+    {en:"Their efforts depict the great accomplishments of the past, help us understand the world today, and give us tools to imagine the {{5}} of our future.", zh:"他们的努力描绘了过去伟大的成就，帮助我们理解今天的世界，并赋予我们想象未来前景的工具。"},
+    {en:"Today, humanistic knowledge continues to {{6}} the ideal foundation for exploring and understanding the human experience.", zh:"今天，人文学科知识继续为推动人们探索和理解人类经验提供理想的基础。"},
+    {en:"Learning another language might help to {{7}} you with great insights as well as gain much {{8}} of different cultures.", zh:"学习另一门语言，可能有助于赋予你深刻的见解，并让你大大增进对不同文化的欣赏。"},
+    {en:"Taking a close look at a sculpture might make you think about how an artist's life {{9}} his creative decisions.", zh:"仔细观察一件雕塑，可能会让你思考艺术家的生活如何影响了他的创作决定。"},
+    {en:"Reading a book from another region of the world might help you {{10}} about the meaning of democracy.", zh:"读一本来自世界另一个地区的书，可能会帮助你思索民主的含义。"},
+    {en:"Listening to history courses might give you a clearer picture of what the future will be like.", zh:"听历史课可能会让你对未来的样子有更清晰的认识。"}
+  ],
+  blanks: [
+    {no:1, ans:"insight", pos:"n.", gloss:"深刻见解，洞察力", explain:"gain new insight into…“对……获得新的见解”，空后 into 是搭配提示；insight 表示“见解”时可作可数名词，此处用单数。"},
+    {no:2, ans:"education", pos:"n.", gloss:"教育", explain:"liberal arts education“博雅教育 / 通识教育”；the heart of a liberal arts ___ 中需名词，与后文 educate their citizens 呼应。"},
+    {no:3, ans:"boost", pos:"v.", gloss:"促进，增强，提高", explain:"help to do sth 后接动词原形；boost our knowledge“增进我们的知识”，与 about our world 搭配自然。"},
+    {no:4, ans:"mystery", pos:"n.", gloss:"奥秘，谜", explain:"the mystery of how history is made“历史如何形成的奥秘”；定冠词 the + of 结构提示填名词，且与 learn about 并列。"},
+    {no:5, ans:"prospect", pos:"n.", gloss:"前景，展望", explain:"imagine the prospect of our future“想象我们未来的前景”；与前文 accomplishments of the past、the world today 构成“过去—现在—未来”的时间线索。"},
+    {no:6, ans:"promote", pos:"v.", gloss:"促进，推动", explain:"continue to do sth，to 后接动词原形；句意为人文学科知识继续“推动/促进”这一理想基础，promote 最贴切。"},
+    {no:7, ans:"invest", pos:"v.", gloss:"赋予；投资", explain:"invest sb with sth“赋予某人某物”；此处 invest you with great insights“赋予你深刻见解”。help to 后接动词原形。"},
+    {no:8, ans:"appreciation", pos:"n.", gloss:"欣赏，鉴赏", explain:"gain much appreciation of different cultures“大大增进对不同文化的欣赏”；much 后接不可数名词，appreciation 符合。"},
+    {no:9, ans:"affected", pos:"v.", gloss:"影响", explain:"how 引导的宾语从句中缺谓语，主语是 an artist's life，需过去式；affect 表“影响”。注意与 effected（实现）区分。"},
+    {no:10, ans:"speculate", pos:"v.", gloss:"推测，思索", explain:"help you do sth；speculate about/on sth“思索、推测某事”，空后 about 为搭配提示。"}
+  ]
+},
+/* ------------------------------ SET 3 ------------------------------ */
+{
+  id: 3,
+  title: "Growing Pains of a Generation",
+  titleZh: "一代人的成长之痛",
+  paraStarts: [0, 4, 7, 10],
+  options: ["anxiety","introduce","acquaint","acquisition","saddled","indicated","resent","reinforce","expressed","sensible","transition","equivalent","regretting","acceptable","shifting"],
+  notes: {
+    anxiety:{pos:"n.",zh:"焦虑，担忧",ctx:"第3空：feelings of anxiety over my future“对我未来的焦虑之情”。"},
+    introduce:{pos:"v.",zh:"介绍；引进",ctx:"干扰项。“介绍”与“让自己了解世界”的语境不符，此处应用 acquaint。"},
+    acquaint:{pos:"v.",zh:"使熟悉，使了解（acquaint oneself with）",ctx:"第4空：study abroad to acquaint myself with the world“出国留学让自己了解世界”。"},
+    acquisition:{pos:"n.",zh:"获得，习得；收购",ctx:"干扰项。与“继续留在学校巩固学业”的语境不搭。"},
+    saddled:{pos:"v./adj.",zh:"使背负（saddle sb with sth）；作表语“背负着”",ctx:"第2空：we are saddled with a lot of pressure“我们背负着巨大压力”。saddle 原意“给马备鞍”，引申为“使承担”。"},
+    indicated:{pos:"v.",zh:"表明，显示",ctx:"干扰项。此处意为“向我表示/诉说”，应用 expressed。"},
+    resent:{pos:"v.",zh:"对……感到反感，不满，怨恨",ctx:"第7空：I resent this stupid idea“我反感这种愚蠢的想法”。"},
+    reinforce:{pos:"v.",zh:"加强，巩固",ctx:"第9空：reinforce my academic work“巩固/加强我的学业”。"},
+    expressed:{pos:"v.",zh:"表达，表示",ctx:"第6空：my mother has expressed to me that…“母亲已向我表示……”，现在完成时。"},
+    sensible:{pos:"adj.",zh:"明智的，合情合理的",ctx:"干扰项。第8空说的是“收养孩子更能被接受”，应用 acceptable。"},
+    transition:{pos:"n.",zh:"过渡，转变",ctx:"第1空：the transition period“过渡期”，指从青春期到成年的过渡。"},
+    equivalent:{pos:"adj.",zh:"等同的，相当的（be equivalent to）",ctx:"第5空：was equivalent to lack of ambition“等同于没有抱负”。"},
+    regretting:{pos:"v.",zh:"后悔，懊悔（regret 的现在分词）",ctx:"干扰项。情感色彩与“this stupid idea… does not suit me one bit”不符（是反感而非后悔），形式也不对。"},
+    acceptable:{pos:"adj.",zh:"可接受的",ctx:"第8空：more acceptable for women to adopt children“女性收养孩子变得更能被接受”。"},
+    shifting:{pos:"v.",zh:"转向，转变，转移（shift 的现在分词）",ctx:"第10空：begin to think about shifting to marriage“开始考虑转向婚姻”。"}
+  },
+  sentences: [
+    {en:"There is a special life stage that our generation goes through.", zh:"有一个我们这一代人都会经历的特殊人生阶段。"},
+    {en:"It is the {{1}} period, during which we move from adolescence to adulthood.", zh:"这就是过渡期；在此期间，我们从青春期走向成年。"},
+    {en:"We learn who we are and what we stand for and what inspires us.", zh:"我们弄清自己是谁、主张什么、什么能激励我们。"},
+    {en:"Also, in this period we are {{2}} with a lot of pressure from our parents who want us to make something out of ourselves.", zh:"而且，在这个阶段我们还背负着来自父母的巨大压力，他们希望我们有所成就。"},
+    {en:"My parents have already expressed feelings of {{3}} over my future with academics and life.", zh:"我父母已经就我未来的学业和生活流露出焦虑之情。"},
+    {en:"When I expressed to them recently that I would not mind graduating in five years instead of four in order to study abroad to {{4}} myself with the world, they seemed so shocked.", zh:"最近我向他们表示，为了出国留学、了解世界，我不介意五年而不是四年毕业，他们听了显得非常震惊。"},
+    {en:"That idea sounded foreign and to them was {{5}} to lack of ambition.", zh:"这个想法在他们听来很陌生，而且对他们来说等同于没有抱负。"},
+    {en:"Apart from that, my mother has {{6}} to me that she is worried that I am not searching for a boyfriend.", zh:"除此之外，我母亲还向我表示，她担心我没有在找男朋友。"},
+    {en:"I {{7}} this stupid idea of marrying out of college since it does not suit me one bit.", zh:"我反感“一毕业就结婚”这种愚蠢的想法，因为它一点也不适合我。"},
+    {en:"Women today can get what they want out of life without a man, even children, as it becomes more {{8}} for women to adopt children.", zh:"如今的女性没有男人也能得到自己想要的生活，甚至孩子——因为女性收养孩子已变得更能为人们所接受。"},
+    {en:"I personally want to stay in school as long as I can to {{9}} my academic work, possibly complete a law degree and start a career, and then after, and only after, begin to think about {{10}} to marriage.", zh:"我个人想尽可能长久地留在学校，巩固我的学业，最好能读完法学学位并开始职业生涯，然后——只有在之后——才开始考虑转向婚姻。"},
+    {en:"If my math is correct, that means I will be more or less “ready” for marriage at the age of 29 or 30, the age when my mother had me.", zh:"如果我没算错，那意味着我大概要到29或30岁才“准备好”结婚，那正是我母亲生下我的年纪。"}
+  ],
+  blanks: [
+    {no:1, ans:"transition", pos:"n.", gloss:"过渡，转变", explain:"the transition period“过渡期”；后句 from adolescence to adulthood 解释了“过渡”的含义，空处需名词。"},
+    {no:2, ans:"saddled", pos:"adj./v.", gloss:"背负着（be saddled with）", explain:"be saddled with sth“背负/承担某事”，空后 with a lot of pressure 为搭配提示。"},
+    {no:3, ans:"anxiety", pos:"n.", gloss:"焦虑，担忧", explain:"feelings of anxiety“焦虑感”；over my future 说明担忧的对象；父母对“我”未来的学业和生活感到焦虑。"},
+    {no:4, ans:"acquaint", pos:"v.", gloss:"使了解，使熟悉", explain:"acquaint oneself with sth“使自己熟悉/了解某事”；to 引导目的状语：出国留学以了解世界。"},
+    {no:5, ans:"equivalent", pos:"adj.", gloss:"等同于……的", explain:"be equivalent to“等同于……”；句意：这个想法听起来陌生，对他们来说就等于缺乏抱负。"},
+    {no:6, ans:"expressed", pos:"v.", gloss:"表达，表示", explain:"has + 过去分词构成现在完成时；express sth to sb“向某人表达某事”，后接 that 宾语从句。"},
+    {no:7, ans:"resent", pos:"v.", gloss:"反感，不满", explain:"主语 I，宾语 this stupid idea，需及物动词原形；since 从句“它一点也不适合我”说明态度是“反感”。"},
+    {no:8, ans:"acceptable", pos:"adj.", gloss:"可接受的", explain:"become more acceptable“变得更可接受”；it 是形式主语，真正主语是 for women to adopt children。"},
+    {no:9, ans:"reinforce", pos:"v.", gloss:"加强，巩固", explain:"to 后接动词原形；reinforce my academic work“加强/巩固我的学业”，与 possibly complete a law degree 顺承。"},
+    {no:10, ans:"shifting", pos:"v.", gloss:"转向，转变", explain:"think about (doing) sth，about 后需动名词；shift to marriage“转向婚姻”，与 stay in school 形成对照。"}
+  ]
+},
+/* ------------------------------ SET 4 ------------------------------ */
+{
+  id: 4,
+  title: "Traditional Dating",
+  titleZh: "传统约会方式",
+  paraStarts: [0, 5, 10],
+  options: ["promising","tempting","local","process","proceed","comment","charm","components","allowing","appealed","weird","display","arrange","commence","magic"],
+  notes: {
+    promising:{pos:"adj.",zh:"有前途的，有希望的",ctx:"干扰项。第2空说的是“彼此对对方有多大吸引力”，应用 tempting。"},
+    tempting:{pos:"adj.",zh:"诱人的，有吸引力的",ctx:"第2空：seeing how tempting they could be to each other“看看彼此对对方有多大吸引力”。"},
+    local:{pos:"adj.",zh:"当地的，本地的",ctx:"第10空：the local art museum“当地的艺术博物馆”。"},
+    process:{pos:"n./v.",zh:"过程；处理",ctx:"干扰项。第5空需表示“环节、组成部分”的名词复数，应用 components。"},
+    proceed:{pos:"v.",zh:"继续进行，接着做（proceed to）",ctx:"第7空：proceed to the next move“接着进行下一步”。"},
+    comment:{pos:"v./n.",zh:"评论，发表意见",ctx:"干扰项。与“按传统规则行动”的语境无关。"},
+    charm:{pos:"n.",zh:"魅力，吸引力",ctx:"第3空：sensing her charm“感受到她的魅力”。"},
+    components:{pos:"n.",zh:"组成部分，要素（复数）",ctx:"第5空：many components that can be expected from traditional dates“传统约会中可以预见的诸多环节”。"},
+    allowing:{pos:"v.",zh:"允许，使能够（现在分词）",ctx:"第4空：allowing yourself and your date to get to know each other“让你和约会对象彼此了解”。"},
+    appealed:{pos:"v.",zh:"吸引；呼吁（appeal to）",ctx:"干扰项。形近/义近干扰，此处需主动的“接着行动”之意。"},
+    weird:{pos:"adj.",zh:"奇怪的，不寻常的",ctx:"第9空：it was thought to be weird“被认为很奇怪”，与后文 Now… 形成今昔对比。"},
+    display:{pos:"v.",zh:"表现，展示",ctx:"第6空：display these traditional values“表现出这些传统价值观”。"},
+    arrange:{pos:"v.",zh:"安排，商定",ctx:"第8空：arrange for a time to pick her up“商定一个去接她的时间”。"},
+    commence:{pos:"v.",zh:"开始（较正式，= begin）",ctx:"第1空：commence with spending extra time together“从共度额外时间开始”。"},
+    magic:{pos:"n.",zh:"魔法，魔力",ctx:"干扰项。与“传统约会规则”的语境无关。"}
+  },
+  sentences: [
+    {en:"Traditional dating is a self-paced, general meeting of two people.", zh:"传统约会是由两个人自行把握节奏的普通见面。"},
+    {en:"The two usually {{1}} with spending extra time together, getting to know one another and seeing how {{2}} they could be to each other.", zh:"两人通常从共度额外的时间开始，互相了解，并看看彼此对对方有多大吸引力。"},
+    {en:"A good example is a man meeting a woman and sensing her {{3}}.", zh:"一个很好的例子是：男子见到女子并感受到她的魅力。"},
+    {en:"He then extends a formal invitation for a date.", zh:"然后他发出正式的约会邀请。"},
+    {en:"With traditional dating, you get to go at a steady pace, {{4}} yourself and your date to get to know each other through extensive contact.", zh:"在传统约会中，你们可以按稳定的节奏推进，让自己和约会对象通过广泛接触彼此了解。"},
+    {en:"There are many {{5}} that can be expected from traditional dates.", zh:"传统约会中有许多可以预见的固定环节。"},
+    {en:"Men, who are supposed to {{6}} these traditional values, will open the door for the woman, stand up when she leaves the table, pay for everything, and {{7}} to the next move.", zh:"男人被认为应当表现出这些传统价值观：为女士开门、在她离席时起身、支付所有费用，然后接着进行下一步。"},
+    {en:"In the 1950s, a man would usually ask a woman out several days ahead for a specific date and time.", zh:"在20世纪50年代，男子通常会提前几天约女子出去，并确定具体的日期和时间。"},
+    {en:"If she accepted, they would {{8}} for a time to pick her up.", zh:"如果她接受了，他们会商定一个去接她的时间。"},
+    {en:"He would then take her to a dinner and a movie.", zh:"然后他会带她去吃晚饭、看电影。"},
+    {en:"Today the rules of traditional dating are less clear.", zh:"如今，传统约会的规则不那么明确了。"},
+    {en:"Twenty years ago, if a young lady asked a young man out on a date, it was thought to be {{9}}.", zh:"二十年前，如果一位年轻女士约一位年轻男子出去约会，会被认为很怪异。"},
+    {en:"Now, women are being encouraged to take the initiative and ask men out.", zh:"现在，女性被鼓励主动出击，主动约男性出去。"},
+    {en:"A date may consist of a brief meeting at a café or a trip to the {{10}} art museum.", zh:"一次约会可能只是在咖啡馆短暂见面，或是去当地的艺术博物馆参观一趟。"},
+    {en:"Men often pay on the first date, but the woman may offer to go Dutch.", zh:"第一次约会通常由男方付钱，但女方也可能提出各付各的。"},
+    {en:"The traditional dating style has been found much less common now.", zh:"如今人们发现，传统的约会方式已远不那么常见了。"}
+  ],
+  blanks: [
+    {no:1, ans:"commence", pos:"v.", gloss:"开始", explain:"句子缺谓语动词，主语 The two；commence with doing sth“以做某事开始”。后文 go at a steady pace 也对应“开始”之意。"},
+    {no:2, ans:"tempting", pos:"adj.", gloss:"诱人的，有吸引力的", explain:"how + adj. + they could be to each other，需形容词作表语；tempting“有吸引力的”与后文 sensing her charm 呼应。"},
+    {no:3, ans:"charm", pos:"n.", gloss:"魅力", explain:"形容词性物主代词 her 后需名词；sensing her charm“感受到她的魅力”，紧接着“发出正式邀请”，因果连贯。"},
+    {no:4, ans:"allowing", pos:"v.", gloss:"允许，使能够", explain:"现在分词作伴随/结果状语；allow sb to do sth，主语 you 与 allow 为主动关系，故用 -ing 形式。"},
+    {no:5, ans:"components", pos:"n.", gloss:"组成部分，环节", explain:"many 后接可数名词复数；下文列举的开门、起立、付账、安排接送等，都是传统约会的“组成环节”。"},
+    {no:6, ans:"display", pos:"v.", gloss:"表现，展示", explain:"定语从句 who are supposed to ___ these traditional values 中，are supposed to 后接动词原形；display values“表现出这些传统价值观”。"},
+    {no:7, ans:"proceed", pos:"v.", gloss:"继续进行", explain:"与 open / stand up / pay 并列的谓语动词，需原形；proceed to the next move“接着进行下一步”。"},
+    {no:8, ans:"arrange", pos:"v.", gloss:"安排，商定", explain:"would 后接动词原形；arrange for a time to pick her up“商定一个去接她的时间”，arrange for sth 为固定搭配。"},
+    {no:9, ans:"weird", pos:"adj.", gloss:"奇怪的，不寻常的", explain:"it was thought to be + 形容词；二十年前女方主动约男方被认为“很奇怪”，与后文 Now… 形成对比。"},
+    {no:10, ans:"local", pos:"adj.", gloss:"当地的", explain:"修饰 art museum，需形容词“当地的”；a trip to the local art museum 与 a brief meeting at a café 并列。"}
+  ]
+},
+/* ------------------------------ SET 5 ------------------------------ */
+{
+  id: 5,
+  title: "To Spend or to Save",
+  titleZh: "花钱还是存钱",
+  paraStarts: [0, 3, 8],
+  options: ["charmed","dilemma","appetite","explicit","retain","derive","withdraw","urgent","manipulated","obstacles","option","implicit","hinder","suspend","perspectives"],
+  notes: {
+    charmed:{pos:"v.",zh:"使着迷，使陶醉（charmed 的过去式/分词）",ctx:"干扰项。第10空需“被操纵、被摆布”之意，应用 manipulated。"},
+    dilemma:{pos:"n.",zh:"两难境地，进退两难",ctx:"第1空：a(n) dilemma whether one should spend… or save“花钱还是存钱的进退两难”。"},
+    appetite:{pos:"n.",zh:"胃口；欲望，渴求",ctx:"第6空：satisfy their material appetite“满足他们的物质欲望”。"},
+    explicit:{pos:"adj.",zh:"明确的，清楚的",ctx:"第2空：no explicit answer“没有明确的答案”。"},
+    retain:{pos:"v.",zh:"保持，保留",ctx:"第4空：retain control over their money“保持对金钱的掌控”。"},
+    derive:{pos:"v.",zh:"获得，取得（derive sth from）",ctx:"第5空：derive pleasure from spending money“从花钱中获得快感”。"},
+    withdraw:{pos:"v.",zh:"取（钱）；撤回，退出",ctx:"干扰项。与银行取钱相关，但此处需“保留/控制”之意。"},
+    urgent:{pos:"adj.",zh:"紧迫的，紧急的",ctx:"第8空：future urgent needs“未来紧迫的需要”。"},
+    manipulated:{pos:"v.",zh:"操纵，摆布（过去分词）",ctx:"第10空：won't be easily manipulated by commercial ads“不会轻易被商业广告操纵”。"},
+    obstacles:{pos:"n.",zh:"障碍，阻碍（复数）",ctx:"干扰项。与“存钱规划未来”的语境不搭。"},
+    option:{pos:"n.",zh:"选择，可选办法",ctx:"第7空：saving is a good option for one's life“储蓄是人生中一个不错的选择”。"},
+    implicit:{pos:"adj.",zh:"含蓄的，隐含的",ctx:"干扰项。与 explicit 反义相对，此处需要“明确的”。"},
+    hinder:{pos:"v.",zh:"阻碍，妨碍",ctx:"干扰项。语义与“克制消费”相反。"},
+    suspend:{pos:"v.",zh:"暂停，中止；暂缓",ctx:"第9空：suspend their spending“暂停/克制自己的消费”。"},
+    perspectives:{pos:"n.",zh:"观点，看法，视角（复数）",ctx:"第3空：different perspectives on their life“对生活的不同看法”。"}
+  },
+  sentences: [
+    {en:"To spend or save is a question which many people have.", zh:"花钱还是存钱，是很多人都会面临的问题。"},
+    {en:"There is always a(n) {{1}} whether one should spend the money that he has earned or save that money for the future.", zh:"一个人该把挣来的钱花掉，还是存起来以备将来，这始终是个两难选择。"},
+    {en:"Well, there is no {{2}} answer to the question as different people have different {{3}} on their life, and that is the reason why some people tend to spend all the money earned while others {{4}} control over their money.", zh:"其实这个问题并没有明确的答案，因为不同的人对生活有不同的看法，这正是为什么有些人倾向于把挣的钱全部花光，而另一些人则保持对金钱的掌控。"},
+    {en:"People who spend all the money do not think much about the future.", zh:"把钱花光的人不太考虑未来。"},
+    {en:"The only thing that they enjoy doing most is to {{5}} pleasure from spending money.", zh:"他们最享受的一件事就是从花钱中获得快感。"},
+    {en:"For example, if they like a particular car, mobile phone or laptop, they will buy it without giving it a thought.", zh:"比如，如果他们看中某款汽车、手机或笔记本电脑，就会毫不犹豫地买下来。"},
+    {en:"For them, the most important thing is to satisfy their material {{6}}.", zh:"对他们来说，最重要的是满足自己的物质欲望。"},
+    {en:"People who have their first job or who haven't married often fall in this category.", zh:"刚刚参加工作或尚未结婚的人往往属于这一类。"},
+    {en:"In the long run, saving is a good {{7}} for one's life as saving helps an individual to plan for future {{8}} needs.", zh:"从长远来看，储蓄是人生中一个不错的选择，因为储蓄能帮助个人为将来紧迫的需要做好规划。"},
+    {en:"That is also the reason why many people save money for a rainy day.", zh:"这也是许多人存钱以备不时之需的原因。"},
+    {en:"Individuals who can {{9}} their spending save money successfully.", zh:"能够抑制消费的人才能成功存下钱。"},
+    {en:"Instead of buying on impulse, they delay their purchasing decision and won't be easily {{10}} by commercial ads.", zh:"他们不会冲动购物，而是推迟购买决定，也不会轻易被商业广告所操纵。"},
+    {en:"Individuals who have responsibility for their family belong to this category.", zh:"对家庭负有责任感的人属于这一类。"}
+  ],
+  blanks: [
+    {no:1, ans:"dilemma", pos:"n.", gloss:"两难境地", explain:"a(n) 提示可数名词单数；whether… or… 说明是在“花钱”与“存钱”之间的两难选择，dilemma 正合此意。"},
+    {no:2, ans:"explicit", pos:"adj.", gloss:"明确的", explain:"no 后接名词，answer 前需形容词“明确的”；下句 different people have different… 解释了为何没有明确答案。"},
+    {no:3, ans:"perspectives", pos:"n.", gloss:"观点，看法", explain:"different 后接可数名词复数；perspectives on life“对生活的看法/人生观”，介词 on 为搭配提示。"},
+    {no:4, ans:"retain", pos:"v.", gloss:"保持，保留", explain:"while 引导的对比从句中缺谓语，主语 others 为复数，需动词原形；retain control“保持掌控”，与 spend all the money 形成对照。"},
+    {no:5, ans:"derive", pos:"v.", gloss:"获得，取得", explain:"to 后接动词原形；derive pleasure from doing sth“从做某事中获得乐趣”为固定搭配。"},
+    {no:6, ans:"appetite", pos:"n.", gloss:"欲望，胃口", explain:"their material appetite“他们的物质欲望”；satisfy one's appetite“满足欲望/胃口”搭配自然。"},
+    {no:7, ans:"option", pos:"n.", gloss:"选择，可选办法", explain:"a good option for one's life“人生中一个不错的选择”；与上文“花钱”的选择形成对照，并引出下文的储蓄。"},
+    {no:8, ans:"urgent", pos:"adj.", gloss:"紧迫的", explain:"修饰 needs，需形容词“紧迫的”；plan for future urgent needs“为将来紧迫的需要做规划”。"},
+    {no:9, ans:"suspend", pos:"v.", gloss:"暂停，中止", explain:"can 后接动词原形；suspend their spending“暂停/克制消费”，与后句 delay their purchasing decision 呼应。"},
+    {no:10, ans:"manipulated", pos:"v.", gloss:"操纵，摆布", explain:"won't be easily + 过去分词，构成被动语态；by commercial ads 提示“被广告操纵”，manipulate sb 表“操纵某人”。"}
+  ]
+},
+/* ------------------------------ SET 6 ------------------------------ */
+{
+  id: 6,
+  title: "Women in the Workplace",
+  titleZh: "职场中的女性",
+  paraStarts: [0, 3, 6, 8],
+  options: ["comparison","respectively","bystanders","flourishing","accomplishing","jealous","competition","diplomatically","valid","expanded","suspended","dispute","genuine","ridiculous","administrative"],
+  notes: {
+    comparison:{pos:"n.",zh:"比较，对比（in comparison to）",ctx:"第5空：in comparison to males“与男性相比”。"},
+    respectively:{pos:"adv.",zh:"分别地，各自地",ctx:"干扰项。第4空需要修饰 marching up 的方式副词，respectively 语义不合。"},
+    bystanders:{pos:"n.",zh:"旁观者，局外人（复数）",ctx:"第10空：considered as bystanders in the workplace“在职场中被视为局外人”。"},
+    flourishing:{pos:"v.",zh:"繁荣，兴旺，蓬勃发展（现在分词）",ctx:"第1空：Women in the workplace are flourishing“职场女性正蓬勃发展/大放异彩”。"},
+    accomplishing:{pos:"v.",zh:"完成，实现（现在分词）",ctx:"干扰项。与 are 搭配表“正在完成”语义不通，第1空需表“蓬勃发展”的不及物动词。"},
+    jealous:{pos:"adj.",zh:"嫉妒的（be jealous of）",ctx:"第7空：Men are hierarchical and jealous of the “beauty power”…“男人讲究等级，嫉妒这种‘美貌权力’”。"},
+    competition:{pos:"n.",zh:"竞争，比赛",ctx:"干扰项。与“男性对女性晋升的态度”不搭。"},
+    diplomatically:{pos:"adv.",zh:"圆通地，有手腕地，策略地",ctx:"第4空：marching up the management ladder confidently and diplomatically“自信而老练地登上管理阶梯”。"},
+    valid:{pos:"adj.",zh:"确凿的，有根据的；有效的",ctx:"第9空：the valid fact is…“确凿的事实是……”。"},
+    expanded:{pos:"v.",zh:"扩大，壮大（过去分词）",ctx:"第2空：has expanded with more and more strength“不断壮大、力量越来越强”。"},
+    suspended:{pos:"v.",zh:"暂停，中止（过去分词）",ctx:"干扰项。与“女性劳动力队伍壮大”语义相反。"},
+    dispute:{pos:"n./v.",zh:"争议，争论",ctx:"第8空：there is a(n) dispute whether…“关于……存在争议”。"},
+    genuine:{pos:"adj.",zh:"真正的，名副其实的",ctx:"第3空：its genuine importance“其真正的重要性”。"},
+    ridiculous:{pos:"adj.",zh:"荒谬的，可笑的",ctx:"干扰项。与“职场女性地位上升”的正面论述相悖。"},
+    administrative:{pos:"adj.",zh:"行政的，管理的",ctx:"第6空：seeking their administrative positions“谋求管理/行政职位”。"}
+  },
+  sentences: [
+    {en:"It's obvious that women have come a long way as successful professionals.", zh:"显然，女性作为成功的职业人士已经取得了长足的进步。"},
+    {en:"Women in the workplace are {{1}} as an increased number of women have made their presence felt in many industries and professions.", zh:"随着越来越多的女性在许多行业和职业中崭露头角，职场女性正在蓬勃发展。"},
+    {en:"The sector of the female workforce has {{2}} with more and more strength and thus has its {{3}} importance in the professional world.", zh:"女性劳动力的队伍不断壮大、力量越来越强，因而在职业领域具有真正的重要性。"},
+    {en:"Whether they like it or not, men have to accept that women are marching up the management ladder confidently and {{4}}.", zh:"无论男人们愿不愿意，他们都得接受：女性正自信而老练地沿着管理阶梯向上攀登。"},
+    {en:"Women used to be much more “quiet and passive” due to the relatively small number of female employees in {{5}} to males.", zh:"由于与男性相比女性员工数量相对较少，过去女性要“安静、被动”得多。"},
+    {en:"Women today, on the other hand, have begun seeking their {{6}} positions by using all their powers of intelligence.", zh:"另一方面，如今的女性已经开始运用自己的全部智慧去谋求管理职位。"},
+    {en:"Men are hierarchical and {{7}} of the “beauty power” that allows women to get certain things based on their physical assets.", zh:"男人是讲究等级的，并且嫉妒那种让女性凭借自身外貌条件获得某些东西的“美貌权力”。"},
+    {en:"Even though there is a(n) {{8}} whether many professional females got into positions of power by using their appearance to their advantage, the {{9}} fact is the majority of women have worked hard to achieve their desired success.", zh:"尽管对于许多职业女性是否利用外貌优势获得权力职位存在争议，但确凿的事实是：大多数女性都是通过努力奋斗才取得了自己想要的成就。"},
+    {en:"Women were considered as {{10}} in the workplace for many years and it was believed that the only jobs that they could handle were those of teachers or secretaries, but today's women can not only hold their own positions in the workplace, but they also have the dual task of raising their families.", zh:"多年来女性在职场中被视为局外人，人们曾认为她们唯一能胜任的工作就是教师或秘书；但如今的女性不仅能在职场上站稳脚跟，还要同时承担起家庭的重担。"}
+  ],
+  blanks: [
+    {no:1, ans:"flourishing", pos:"v.", gloss:"蓬勃发展，欣欣向荣", explain:"空前有 are，空后 as 引导原因状语从句，需现在分词构成进行时；flourishing“蓬勃发展、大放异彩”，与后文女性崭露头角相呼应。"},
+    {no:2, ans:"expanded", pos:"v.", gloss:"扩大，壮大", explain:"现在完成时 has + 过去分词；expand with more and more strength“以越来越强的力量不断壮大”，主语是 the sector of the female workforce。"},
+    {no:3, ans:"genuine", pos:"adj.", gloss:"真正的，名副其实的", explain:"名词 importance 前需形容词“真正的”；its 指代女性劳动力这一群体，强调其重要性是实实在在的。"},
+    {no:4, ans:"diplomatically", pos:"adv.", gloss:"圆通地，有手腕地", explain:"与 confidently 并列的副词，修饰 are marching up；diplomatically 在此指“处事圆通、善于周旋地”，说明女性晋升的方式。"},
+    {no:5, ans:"comparison", pos:"n.", gloss:"比较，对比", explain:"in comparison to“与……相比”为固定搭配；female employees in comparison to males“与男性相比的女性员工”。"},
+    {no:6, ans:"administrative", pos:"adj.", gloss:"管理的，行政的", explain:"修饰 positions，需形容词；与上文 management ladder 呼应，指“管理/行政职位”。"},
+    {no:7, ans:"jealous", pos:"adj.", gloss:"嫉妒的", explain:"be jealous of sth“嫉妒某事”，空后 of 为搭配提示；hierarchical and jealous 并列作表语。"},
+    {no:8, ans:"dispute", pos:"n.", gloss:"争议", explain:"there is a(n) ___ whether…“关于……存在争议”；whether 从句提示存在分歧，a(n) 提示可数名词单数。"},
+    {no:9, ans:"valid", pos:"adj.", gloss:"确凿的，有根据的", explain:"修饰 fact，需形容词“确凿的、站得住脚的”；与前面 dispute 对应：虽有争议，但事实确凿。"},
+    {no:10, ans:"bystanders", pos:"n.", gloss:"旁观者，局外人", explain:"considered as 后接名词作补语，主语 Women 为复数，需复数名词；后文“只能做教师或秘书”解释了其被边缘化的“局外人”地位。"}
+  ]
+}
+];
+
+/* ============================================================
+   状态与工具
+   ============================================================ */
+const STORE_KEY = "banked_cloze_v1";
+let current = 0;
+let state = loadState();   // {setId: {checks: {no: {val, ok, seen}}}}
+
+function loadState(){
+  try{ return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }catch(e){ return {}; }
+}
+function saveState(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+}
+function norm(s){ return (s||"").trim().toLowerCase().replace(/\s+/g," "); }
+function $(sel,root){ return (root||document).querySelector(sel); }
+function $$(sel,root){ return Array.from((root||document).querySelectorAll(sel)); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+let toastTimer=null;
+function toast(msg){
+  const t=$("#toast"); t.textContent=msg; t.classList.add("on");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("on"),1600);
+}
+
+/* ============================================================
+   渲染
+   ============================================================ */
+function renderTabs(){
+  const tabs=$("#tabs"); tabs.innerHTML="";
+  DATA.forEach((s,i)=>{
+    const b=document.createElement("button");
+    b.className="tab"+(i===current?" on":"");
+    const done=setDone(s.id);
+    if(done) b.classList.add("done");
+    b.innerHTML=`第${s.id}套<span class="dot"></span>`;
+    b.onclick=()=>{ current=i; renderAll(); window.scrollTo({top:0,behavior:"smooth"}); };
+    tabs.appendChild(b);
+  });
+}
+function setDone(id){
+  const st=state[id]; if(!st) return false;
+  return Object.values(st.checks||{}).filter(c=>c.ok).length===10;
+}
+
+function cur(){ return DATA[current]; }
+function stOf(id){
+  if(!state[id]) state[id]={checks:{}};
+  if(!state[id].checks) state[id].checks={};
+  return state[id];
+}
+
+function renderIntro(){
+  const s=cur();
+  $("#intro").innerHTML=`
+    <div style="flex:1;min-width:240px">
+      <div class="kicker">Set ${s.id} · Banked Cloze</div>
+      <h2>${esc(s.title)}</h2>
+      <div class="zh-title">${esc(s.titleZh)}</div>
+      <div class="hint">在空格处输入单词（不区分大小写），按 <kbd>Enter</kbd> 或点 <kbd>✓</kbd> 立即判对错并看解析。右侧词表里每个词都标着 <b>填入第几空</b>（灰色为干扰项）：鼠标悬停会在原文中预亮该空，点击直接跳到对应空格；顶部按钮可一键切换全文翻译。</div>
+    </div>`;
+}
+
+function renderPaper(){
+  const s=cur(); const st=stOf(s.id);
+  const paper=$("#paper"); paper.innerHTML="";
+  s.sentences.forEach((sent,idx)=>{
+    const block=document.createElement("div");
+    block.className="sent"; block.dataset.si=idx;
+    // 英文句子 + 空
+    const p=document.createElement("p"); p.className="en";
+    const parts=sent.en.split(/\{\{(\d+)\}\}/);
+    parts.forEach((seg,k)=>{
+      if(k%2===0){
+        if(seg) p.appendChild(document.createTextNode(seg));
+      }else{
+        const no=parseInt(seg,10);
+        const b=document.createElement("span");
+        b.className="blank"; b.dataset.no=no;
+        const rec=st.checks[no];
+        if(rec){ b.classList.add("answered", rec.ok?"ok":"bad"); }
+        b.innerHTML=`<span class="bno">${no})</span><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="第${no}空" value="${rec?esc(rec.val):""}" ${rec?'disabled':''}><button class="chk" title="检查本题（Enter）">✓</button>`;
+        p.appendChild(b);
+      }
+    });
+    block.appendChild(p);
+    // 中文
+    const zh=document.createElement("p"); zh.className="zh"; zh.textContent=sent.zh;
+    block.appendChild(zh);
+    // 反馈容器
+    const holder=document.createElement("div"); holder.className="fb-holder";
+    block.appendChild(holder);
+    // 已有记录 → 重新显示反馈
+    parts.forEach((seg,k)=>{
+      if(k%2===1){
+        const no=parseInt(seg,10); if(st.checks[no]) showFeedback(block,no,st.checks[no]);
+      }
+    });
+    // 事件
+    // Enter 判题由全局 keydown 统一处理
+    p.querySelectorAll(".chk").forEach(btn=>{
+      btn.onclick=e=>{ e.stopPropagation(); const bl=btn.closest(".blank"); checkBlank(parseInt(bl.dataset.no,10),true); };
+    });
+    // 点击句子切换中文（点击输入框/按钮不触发）
+    block.addEventListener("click",e=>{
+      if(e.target.closest("input,button,a")) return;
+      block.classList.toggle("show");
+    });
+    paper.appendChild(block);
+  });
+
+  // 段落间距：句子之间不留空，但把原文分段感做出来（按首句开头判断新段）
+  // 简化：每 4 句左右保持连续，通过段首缩进区分
+  const firstEn=paper.querySelector(".sent .en");
+  if(firstEn) firstEn.style.textIndent="0";
+  // 根据原文段落起点设置段首间距
+  const paraStarts = s.paraStarts || [];
+  paraStarts.forEach(i=>{
+    const el=paper.querySelector(`.sent[data-si="${i}"]`);
+    if(el){ el.style.marginTop="14px"; }
+  });
+}
+
+function blockOf(no){
+  const s=cur();
+  for(const sent of s.sentences){
+    if(sent.en.includes("{{"+no+"}}")){
+      const idx=s.sentences.indexOf(sent);
+      return $("#paper").querySelector(`.sent[data-si="${idx}"]`);
+    }
+  }
+  return null;
+}
+
+function showFeedback(block,no,rec){
+  const s=cur();
+  const info=s.blanks.find(b=>b.no===no);
+  const sent=s.sentences.find(x=>x.en.includes("{{"+no+"}}"));
+  let fb=block.querySelector(`.fb[data-no="${no}"]`);
+  if(!fb){
+    fb=document.createElement("div"); fb.className="fb"; fb.dataset.no=no;
+    block.querySelector(".fb-holder").appendChild(fb);
+  }
+  fb.classList.remove("head-ok","head-bad");
+  if(rec.seen && !rec.ok){
+    fb.classList.add("head-bad");
+    fb.innerHTML=`
+      <div class="row"><span class="tag bad">✗ 答错</span><span>你的答案：<span class="you">${esc(rec.val||"（空）")}</span></span></div>
+      <div class="row" style="margin-top:4px"><span class="tag ok">正确答案</span><span class="ans">${esc(info.ans)}</span><span class="gloss">${esc(info.pos)} ${esc(info.gloss)}</span></div>
+      <div class="ex"><span class="lbl">解析</span>${esc(info.explain)}</div>
+      <div class="zh-sent">句意：${esc(sent.zh)}</div>`;
+  }else if(rec.ok){
+    fb.classList.add("head-ok");
+    fb.innerHTML=`
+      <div class="row"><span class="tag ok">✓ 正确</span><span>你的答案：<span class="ans">${esc(info.ans)}</span></span><span class="gloss">${esc(info.pos)} ${esc(info.gloss)}</span></div>
+      <div class="ex"><span class="lbl">解析</span>${esc(info.explain)}</div>
+      <div class="zh-sent">句意：${esc(sent.zh)}</div>`;
+  }else{
+    // 查看答案模式
+    fb.classList.add("head-bad");
+    fb.innerHTML=`
+      <div class="row"><span class="tag see">👁 参考答案</span><span class="ans">${esc(info.ans)}</span><span class="gloss">${esc(info.pos)} ${esc(info.gloss)}</span></div>
+      <div class="ex"><span class="lbl">解析</span>${esc(info.explain)}</div>
+      <div class="zh-sent">句意：${esc(sent.zh)}</div>`;
+  }
+}
+
+function checkBlank(no,fromEnter){
+  const s=cur(); const st=stOf(s.id);
+  const block=blockOf(no); if(!block) return;
+  const bl=block.querySelector(`.blank[data-no="${no}"]`); if(!bl) return;
+  const inp=bl.querySelector("input");
+  if(inp.disabled) return;
+  const val=inp.value;
+  if(!norm(val)){ toast("先在第 "+no+" 空输入你的答案"); if(fromEnter) inp.focus(); return; }
+  const info=s.blanks.find(b=>b.no===no);
+  const ok=norm(val)===norm(info.ans);
+  const rec={val:val.trim(), ok, seen:true};
+  st.checks[no]=rec; saveState();
+  bl.classList.remove("ok","bad"); bl.classList.add(ok?"ok":"bad","answered");
+  inp.disabled=true;
+  showFeedback(block,no,rec);
+  // 同步右侧词卡的归属状态（✓ / ✗）
+  const wc=document.querySelector(`#wlist .wcard[data-w="${info.ans}"] .role`);
+  if(wc){ wc.classList.toggle("got",ok); wc.classList.toggle("missed",!ok); }
+  updateScore();
+  if(ok){
+    // 正确时给一点小动效
+    bl.animate([{transform:"scale(1)"},{transform:"scale(1.05)"},{transform:"scale(1)"}],{duration:260});
+  }
+}
+
+function updateScore(){
+  const s=cur(); const st=stOf(s.id);
+  const recs=Object.values(st.checks).filter(r=>r.seen);
+  const correct=Object.values(st.checks).filter(r=>r.ok).length;
+  $("#scorePill").innerHTML=`已判 <b>${recs.length}</b> / 10 · 答对 <b>${correct}</b>`;
+  const sum=$("#summary");
+  if(recs.length>0){
+    sum.classList.add("on");
+    $("#sumScore").textContent=correct;
+    $("#sumBar").style.width=(correct*10)+"%";
+    let msg="";
+    if(correct===10) msg="全部正确，太棒了！🎉";
+    else if(correct>=8) msg="很不错！把错题的解析再看一遍就更稳了。";
+    else if(correct>=6) msg="基础尚可，重点看错题的词性与搭配。";
+    else msg="别急，先看右侧词义，再逐句读解析。";
+    $("#sumMsg").textContent=`本套已判 ${recs.length} 题，${msg}`;
+  }else{
+    sum.classList.remove("on");
+  }
+  // tabs dot
+  renderTabs();
+}
+
+/* 检查全部 */
+function checkAll(){
+  const s=cur(); const st=stOf(s.id);
+  let empty=0;
+  s.blanks.forEach(b=>{
+    const block=blockOf(b.no);
+    const inp=block.querySelector(`.blank[data-no="${b.no}"] input`);
+    if(inp.disabled) return;
+    if(!norm(inp.value)){ empty++; return; }
+    checkBlank(b.no,false);
+  });
+  if(empty>0) toast(`还有 ${empty} 个空未填写，已自动判分其余题目`);
+  else toast("已全部判分");
+  updateScore();
+}
+
+/* 重置本套 */
+function resetSet(){
+  const s=cur();
+  delete state[s.id]; saveState();
+  renderAll();
+  toast("已清空第"+s.id+"套的作答记录");
+}
+
+/* ============================================================
+   右侧词表 / 速查表
+   ============================================================ */
+function locateBlank(no,word){
+  const block=blockOf(no); if(!block) return;
+  const bl=block.querySelector(`.blank[data-no="${no}"]`); if(!bl) return;
+  block.scrollIntoView({behavior:"smooth",block:"center"});
+  $$("#paper .sent").forEach(x=>x.classList.remove("focusline"));
+  block.classList.add("focusline");
+  setTimeout(()=>block.classList.remove("focusline"),1900);
+  bl.classList.remove("pulse"); void bl.offsetWidth; bl.classList.add("pulse");
+  setTimeout(()=>bl.classList.remove("pulse"),1250);
+  const inp=bl.querySelector("input");
+  if(inp && !inp.disabled) setTimeout(()=>inp.focus({preventScroll:true}),300);
+  toast(`“${word}” 应填入第 ${no} 空，已为你定位`);
+}
+function previewBlank(no,on){
+  const block=blockOf(no); if(!block) return;
+  const bl=block.querySelector(`.blank[data-no="${no}"]`);
+  if(bl) bl.classList.toggle("preview",on);
+}
+function renderWords(){
+  const s=cur(); const st=stOf(s.id);
+  const ansMap={}; s.blanks.forEach(b=>ansMap[b.ans]=b.no);
+  const list=$("#wlist"); list.innerHTML="";
+  s.options.forEach(w=>{
+    const n=s.notes[w]||{pos:"",zh:"",ctx:""};
+    const no=ansMap[w];
+    const rec=no?st.checks[no]:null;
+    let roleCls="role ans";
+    if(rec&&rec.ok) roleCls+=" got";
+    else if(rec&&!rec.ok) roleCls+=" missed";
+    const card=document.createElement("div");
+    card.className="wcard "+(no?"is-answer":"is-distractor");
+    card.dataset.w=w;
+    const ctx=esc((n.ctx||"").replace(/^(第\d+空：|干扰项。)\s*/,""));
+    card.innerHTML=`
+      <div class="top">
+        <span class="w">${esc(w)}</span>
+        <span class="pos">${esc(n.pos)}</span>
+        ${no?`<span class="${roleCls}" title="点击定位到第${no}空">第${no}空</span>`:`<span class="role dis">干扰项</span>`}
+      </div>
+      <div class="zh">${esc(n.zh)}</div>
+      <div class="ctx">${ctx}</div>`;
+    if(no){
+      card.onmouseenter=()=>previewBlank(no,true);
+      card.onmouseleave=()=>previewBlank(no,false);
+      card.onclick=()=>{ previewBlank(no,false); locateBlank(no,w); };
+    }else{
+      card.onclick=()=>toast(`“${w}” 在本套是干扰项，不填入任何空`);
+    }
+    list.appendChild(card);
+  });
+}
+
+function renderCheat(){
+  const s=cur();
+  let rows="";
+  s.blanks.forEach(b=>{
+    rows+=`<tr>
+      <td class="n">${b.no}</td>
+      <td class="a">${esc(b.ans)}<small>${esc(b.pos)} ${esc(b.gloss)}</small></td>
+      <td>${esc(b.explain)}</td>
+    </tr>`;
+  });
+  $("#subpanelBody").innerHTML=`
+    <table class="ans">
+      <thead><tr><th>空</th><th>答案 / 释义</th><th>解析（考点）</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div class="legend">提示：干扰项已在本页右侧「词汇注释」中逐一点明，点击右侧词卡可跳回对应空格。</div>`;
+}
+
+/* ============================================================
+   翻译开关
+   ============================================================ */
+function setAllZh(on){
+  $$("#paper .sent").forEach(el=>el.classList.toggle("show",on));
+  const btn=$("#btnAllZh");
+  btn.classList.toggle("on",on);
+  btn.textContent=on?"🌐 全文翻译：开":"🌐 全文翻译：关";
+}
+
+function renderAll(){
+  renderTabs();
+  renderIntro();
+  renderPaper();
+  renderWords();
+  renderCheat();
+  updateScore();
+  setAllZh(true);
+}
+
+/* ============================================================
+   事件绑定
+   ============================================================ */
+$("#btnAllZh").onclick=()=>{
+  const on=!$("#btnAllZh").classList.contains("on");
+  setAllZh(on);
+};
+$("#btnCheckAll").onclick=checkAll;
+$("#btnReset").onclick=resetSet;
+$("#btnHideZh").onclick=()=>{
+  const aside=$("#aside");
+  aside.classList.toggle("hide-zh");
+  const hidden=aside.classList.contains("hide-zh");
+  $("#btnHideZh").textContent=hidden?"显示释义":"隐藏释义";
+};
+$("#btnHideRole").onclick=()=>{
+  const aside=$("#aside");
+  aside.classList.toggle("hide-role");
+  const hidden=aside.classList.contains("hide-role");
+  $("#btnHideRole").textContent=hidden?"显示归属":"隐藏归属";
+};
+$("#subpanelH").onclick=()=>$("#subpanel").classList.toggle("open");
+
+/* 保存并恢复：键盘快捷键 */
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter" && e.target.matches(".blank input")){
+    e.preventDefault();
+    const no=parseInt(e.target.closest(".blank").dataset.no,10);
+    checkBlank(no,true);
+  }
+});
+
+renderAll();
+</script>
+</body>
+</html>
